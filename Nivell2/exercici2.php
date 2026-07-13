@@ -6,12 +6,23 @@ $grades = [
     "Ariadna" => [7,8,6,8,9]
     ];
 
-    function calculateStudentAverage (array $grades) : void{
-        foreach ($grades as $name => $grade){
-            $studentAverage = array_sum($grade)/count($grade);
-            echo "$name average is: $studentAverage\n";
-        }
+    function calculateStudentAverage (array $studentGrades) : float{
+        return array_sum($studentGrades)/count($studentGrades);
+    }
+    
+    foreach ($grades as $name => $studentGrades){
+        $studentAverage = calculateStudentAverage($studentGrades);
+        echo "$name average is $studentAverage\n";
     }
 
-    calculateStudentAverage($grades);
+    function calculateClassAverage (array $grades) : float{
+        $sumTotalGrades = 0;
+        foreach ($grades as $studentGrades){
+            $studentAverage = calculateStudentAverage($studentGrades);
+            $sumTotalGrades += $studentAverage;
+        }
+        return $sumTotalGrades/count($grades);
+    }
 
+    $classAverage = calculateClassAverage($grades);
+    echo "Class average is $classAverage";
