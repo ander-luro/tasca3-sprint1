@@ -1,9 +1,9 @@
 <?php
-$estudiant = [
-    "nom" => "Ander",
-    "edat" => 28,
+$student = [
+    "name" => "Ander",
+    "age" => 28,
     "email" => "ander@gmail.com",
-    "menjar favorit" => "Lasanya",
+    "favoriteFood" => "Lasanya",
     ];
 
-print_r($estudiant);
+print_r($student);

@@ -1,19 +1,20 @@
 <?php
-$colors = ["Groc", "Verd", "Blau", "Rosa", "Blanc", "Negre"];
+$colors = ["Yellow", "Green", "Blue", "Pink", "White", "Black"];
 
-echo "Array inicial:\n";
+echo "1. Initial array:" . PHP_EOL;
+print_r($colors); 
+
+echo PHP_EOL . "2. Initial number of elements: " . count($colors) . PHP_EOL;
+
+unset($colors[3]); //removes "Pink"
+
+echo "3. Array after removing an element:" . PHP_EOL;
 print_r($colors);
 
-echo "\nNúmero d'elements inicial: " . count($colors) . "\n";
-
-unset($colors[3]); //eliminem l'element "Rosa"
-
-echo "Array després d'eliminar un element:\n";
+echo PHP_EOL . "4. Reindexed array:" . PHP_EOL;
+$colors = array_values($colors); // reindex the array
 print_r($colors);
 
-echo "\nArray amb els índexs normalitzats:\n";
-$colors = array_values($colors); // normalitzem els índexs
-print_r($colors);
+echo PHP_EOL . "5. Final number of elements: " . count($colors);
 
-echo "\nNúmero d'elements final: " . count($colors);
-?>
+

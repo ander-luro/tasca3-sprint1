@@ -1,18 +1,28 @@
 <?php
-$paraules = ["taula", "lluna", "Aigua", "rosa"];
+declare(strict_types=1);
 
+$words = ["House", "MOUSE", "phone", "Robot"];
+$letter = "O";
 
+function allWordsContainLetter (array $words, string $letter) : bool{
+    if(empty($words) || empty($letter)) throw new InvalidArgumentException("Invalid arguments.");
 
-function revisarLletres (array $paraules, string $lletra) : bool{
-    $lletra = strtolower($lletra);
-    foreach ($paraules as $paraula) {
-        $paraula = strtolower($paraula);
-        if (!str_contains($paraula, $lletra)) {
+    $letter = strtolower($letter);
+    foreach ($words as $word) {
+        $word = strtolower($word);
+        if (!str_contains($word, $letter)) {
             return false;
         }
     }
     return true;
 }
 
-
-echo revisarLletres($paraules, "A") ? "True" : "False";
+try{
+    if (allWordsContainLetter($words, $letter)) {
+        echo "The following words contain the letter '$letter': " . implode(', ', $words) . PHP_EOL;
+    } else {
+        echo "Not all of the following words contain the letter '$letter': " . implode(', ', $words) . PHP_EOL;
+    }
+} catch(InvalidArgumentException $e) {
+    echo $e->getMessage();
+}

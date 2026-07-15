@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 $grades = [
     "Marc"=>[9,7,8,9,6],
     "Alba"=>[6,4,8,6,7],
@@ -6,23 +8,34 @@ $grades = [
     "Ariadna" => [7,8,6,8,9]
     ];
 
-    function calculateStudentAverage (array $studentGrades) : float{
-        return array_sum($studentGrades)/count($studentGrades);
+function calculateStudentAverage (array $studentGrades) : float{
+    if (empty ($studentGrades)) {
+        throw new InvalidArgumentException("Student grades can't be empty.");
     }
-    
-    foreach ($grades as $name => $studentGrades){
+    return array_sum($studentGrades)/count($studentGrades);
+}
+
+function calculateClassAverage (array $grades) : float{
+    if (empty ($grades)){
+        throw new InvalidArgumentException("The class has no students.");
+    }
+
+    $sumTotalGrades = 0;
+
+    foreach ($grades as $studentGrades){
         $studentAverage = calculateStudentAverage($studentGrades);
-        echo "$name average is $studentAverage\n";
+        $sumTotalGrades += $studentAverage;
     }
+    return $sumTotalGrades/count($grades);
+}
 
-    function calculateClassAverage (array $grades) : float{
-        $sumTotalGrades = 0;
-        foreach ($grades as $studentGrades){
-            $studentAverage = calculateStudentAverage($studentGrades);
-            $sumTotalGrades += $studentAverage;
-        }
-        return $sumTotalGrades/count($grades);
+
+
+try{
+    foreach ($grades as $name => $studentGrades){
+        echo "$name average is " . calculateStudentAverage($studentGrades). PHP_EOL;
     }
-
-    $classAverage = calculateClassAverage($grades);
-    echo "Class average is $classAverage";
+    echo "Class average is " . calculateClassAverage($grades);
+} catch (InvalidArgumentException $e) {
+    echo $e->getMessage();
+}
