@@ -7,4 +7,4 @@ PHP exercises focused on practicing arrays
 - PHP
 
 ## 🚀 Installation
-- Clone the repository: git clone [Link](https://github.com/ander-luro/tasca3-sprint1.git)
+- Clone the repository: git clone https://github.com/ander-luro/tasca3-sprint1.git
